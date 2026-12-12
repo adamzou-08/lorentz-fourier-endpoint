@@ -25,14 +25,14 @@
 \parthead{1. Statement and scope}
 
 
-For a probability measure \(\sigma\) on \(\mathbb R^d\), write \(e(u)=\exp(2\pi i u)\) and \(E_\sigma g(x)=\int e(x\cdot\xi)g(\xi)\,d\sigma(\xi)\). We consider the existence part of \L{}aba [1, Question 3.5] at the smallest possible exponent, singled out by Ryou [2, p. 2]. \L{}aba and Wang [3, Theorem 2] treat the open range in all dimensions. Chen and Seeger [4, Theorem A] attain the Lebesgue endpoint for \(\alpha=d/m\) with integers \(m\ge2\). Here the support can be chosen freely in the ambient space.
+Write \(E_\sigma g(x)=\int e(x\cdot\xi)g(\xi)\,d\sigma(\xi)\), where \(e(u)=\exp(2\pi i u)\). Ryou [2, p.~2] discusses the dimensional endpoint for freely chosen support, related to \L{}aba [1, Question 3.5]. He [6, Theorem 1] announced the ordinary \(L^p\) endpoint on 10 December 2026. We study its simultaneous refinement in Lorentz spaces and pointwise Fourier decay. See p.~6 for the comparison.
 
-\textbf{Theorem.} Fix \(d\ge1\), \(0<\alpha<d\) and \(p=2d/\alpha\). There exists a compactly supported probability \(\mu\) whose support \(F\) has Hausdorff and upper box dimension \(\alpha\), such that the same measure satisfies
+\textbf{Theorem.} Fix \(d\ge1\), \(0<\alpha<d\) and \(p=2d/\alpha\). There exists a compactly supported probability \(\mu\) whose support \(F\) has Hausdorff and box dimension \(\alpha\), such that the same measure satisfies
 \[
  \|E_\mu g\|_{L^{p,s}(\mathbb R^d)}\le C_s\|g\|_{L^2(\mu)}
  \quad(0<s\le\infty). \tag{1}
 \]
-Constants can depend on \(s,d,\alpha\). In particular this includes \(s=1\) and the ordinary \(L^p\) endpoint \(s=p\). Here \(s\) is a secondary integrability index. There is no lowering of the power \(p\).
+The same \(\mu\) satisfies \(|\widehat\mu(x)|\lesssim (1+|x|)^{-\alpha/2}\). The constants may depend on \(d,\alpha\) and, in (1), on \(s\). The choice \(s=p\) recovers the ordinary endpoint. Taking \(s=1\) strengthens it at the same power.
 
 More precisely, use either \(W_k=\exp(\sqrt{k})\) or \(W_k=1+k\) for integers \(k\ge0\). In the first case (1) holds as written. In the second it holds for \(s>2/3\), including \(s=1\). In both cases, for integers \(j\ge1\), \(J=j+1\), the construction gives
 \[
@@ -277,7 +277,12 @@ Partition \(S\) into disjoint cells subordinate to a minimal ball cover at scale
 Thus for the stronger norm used in the construction, replacing \(J^8\) in the covering bound by \(J^\beta\) requires \(\beta>1\). The interval \(1<\beta<8\) is not settled by this comparison. Formula (20) uses the auxiliary bound \(U(\nu)<\infty\), not just an unweighted restriction estimate.
 
 
-\parthead{References and review priorities}\raggedright
+\parthead{Comparison with previous results}
+\L{}aba and Wang [3, Theorem 2] obtain the strict range \(p>2d/\alpha\). Chen and Seeger [4, Theorem A] reach the endpoint for \(\alpha=d/m\), \(m\ge2\) integral. For general \(\alpha\), the restriction estimate in He [6, Theorem 1] has input exponent \(2d/(2d-\alpha)\). By duality it gives the \(s=p\) case of (1) with the prescribed Hausdorff dimension. We make no priority claim for that case.
+
+He mixes random cyclic translates of sparse digit sets, applies the iteration principle of Li [7, Proposition 2.2] and takes a product of one-dimensional measures. The bounded frame hypothesis of Li's separate moment criterion fails for these digits [6, Section 3]. Here the sampling and smoothing steps act in \(\mathbb R^d\) and give (1) and (2) together. For \(d\ge2\), a Cartesian product of the form used in [6] cannot be a Salem set of intermediate dimension [8, Corollary 5.1]. This observation concerns that support and imposes no such restriction in dimension one.
+
+\parthead{References}\raggedright
 
 
 \par\hangindent=1.6em\hangafter=1\noindent 1.\enspace I. \L{}aba, Harmonic analysis and the geometry of fractals, ICM 2014, Question 3.5.
@@ -286,5 +291,11 @@ Thus for the stronger norm used in the construction, replacing \(J^8\) in the co
 \par\hangindent=1.6em\hangafter=1\noindent 4.\enspace X. Chen and A. Seeger, Convolution powers of Salem measures with applications, arXiv:1509.00460, Theorem A.
 \par\hangindent=1.6em\hangafter=1\noindent 5.\enspace W. Burstein, A. Iosevich and B. Krause, Bourgain's Lambda(p) selection theorem: a greedy proof with polynomial failure bounds, arXiv:2609.12566.
 
-\parthead{Scope of formal verification} The statement in \textit{Lean/Statement.lean} uses Mathlib definitions for the extension integral, support, dimension and ordinary \(L^p\) estimate. It spells out the Lorentz estimate through the decreasing rearrangement. The main proof uses (14) for finite input measures. The separately checked \textit{GeneralSmoothing.lean} treats arbitrary probability inputs for the bump specified in Section 4. The repository maps the displayed equations to the code.\par\medskip This note addresses existence with freely chosen compact support. A characterization of all admissible measures remains outside its scope. The points most in need of independent checking are the simultaneous sampling estimate (9), the loss in (14), and the passage to the weak limit in Section 6.
+\par\hangindent=1.6em\hangafter=1\noindent 6.\enspace Z. He, The strong Fourier restriction endpoint at every intermediate Hausdorff dimension, Zenodo preprint, v1.0, 10 December 2026, doi:10.5281/zenodo.25029447.
+\par\hangindent=1.6em\hangafter=1\noindent 7.\enspace J. Li, Fourier Restriction Beyond Dimension Data: A Multiscale Moment Criterion, arXiv:2610.11227v2, Proposition 2.2.
+\par\hangindent=1.6em\hangafter=1\noindent 8.\enspace J. M. Fraser, Fourier decay of product measures, arXiv:2405.05878v2, Corollary 5.1.
+
+\parthead{Scope of formal verification}
+\textit{Lean/Statement.lean} states the joint bounds in Mathlib terms. The main proof uses (14) for finite input measures. The separately checked \textit{GeneralSmoothing.lean} treats arbitrary probability inputs for the bump in Section~4. The repository maps the equations to the code. The comparison with prior work and the match between the formal statement and the intended problem await expert review.
+
 \end{document}

@@ -18,17 +18,17 @@
 \newcommand{\parthead}[1]{\par\addvspace{10pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{1pt}\nobreak}
 \begin{document}
 \linespread{1.05}\selectfont
-{\large\bfseries Can a measure attain the dimensional Fourier extension endpoint?\par}
+{\large\bfseries Lorentz bounds and Fourier decay at the dimensional endpoint\par}
 {\itshape Youran Zou, project lead. ChatGPT and Codex generated most of the argument, text and Lean code.\par}
 \medskip
-\textbf{Question.} For every \(0<\alpha<d\), can a compactly supported probability \(\mu\) on \(\mathbb R^d\) have \(\dim_H(\operatorname{supp}\mu)=\alpha\) and satisfy
+\textbf{Statement.} Fix \(d\ge1\), \(0<\alpha<d\) and \(p=2d/\alpha\). There is a compactly supported probability \(\mu\) on \(\mathbb R^d\) whose support has Hausdorff and box dimension \(\alpha\). For \(E_\mu g(x)=\int e^{2\pi i x\cdot\xi}g(\xi)\,d\mu(\xi)\), the same measure satisfies
 \[
- \|E_\mu g\|_{L^p(\mathbb R^d)}\le C\|g\|_{L^2(\mu)},\qquad
- p=2d/\alpha,\qquad E_\mu g(x)=\int e^{2\pi i x\cdot \xi}g(\xi)\,d\mu(\xi)?
+ \|E_\mu g\|_{L^{p,s}(\mathbb R^d)}\le C_s\|g\|_{L^2(\mu)}\quad(0<s\le\infty),
+ \qquad |\widehat\mu(x)|\le C(1+|x|)^{-\alpha/2}.
 \]
-Ryou (arXiv:2301.08651, p.~2) asks this with freely chosen support. \L{}aba and Wang (arXiv:1607.08302, Theorem~2) obtain the open range. Chen and Seeger (arXiv:1509.00460, Theorem~A) reach the endpoint for \(\alpha=d/m\), \(m=2,3,\ldots\).
+\textbf{Prior work.} Ryou (arXiv:2301.08651, p.~2) discusses the ordinary endpoint \(s=p\) for freely chosen support. Zixuan He (Zenodo 25029447, 10 December 2026, Theorem~1) announced this case in dual form for every \(d,\alpha\), using Li's iteration (arXiv:2610.11227v2, Proposition~2.2) and a product construction. For \(d\ge2\) such a product support cannot be Salem at an intermediate dimension (Fraser, arXiv:2405.05878, Corollary~5.1).
 
-The Lean theorem \textit{Lorentz.lorentz\_extension} gives one measure for all \(L^{p,s}\), \(0<s\le\infty\). This outline illustrates the method in ordinary \(L^p\). The formal proof uses the weighted norm and larger sample size of the full draft. Below \(K(\sigma,R)\) is the \(L^2(\sigma)\) to \(L^p\) extension norm on a cube of side \(R\), with Lebesgue measure. Modulation allows any translate. Put \(U(\sigma)=\sup_{R>0}K(\sigma,R)^2\).
+\textbf{Method.} To illustrate the mechanism, use ordinary \(L^p\) below. The full proof uses a weighted norm and more samples. Let \(K(\sigma,R)\) be the \(L^2(\sigma)\) to \(L^p\) extension norm on a cube of side \(R\) and \(U(\sigma)=\sup_{R>0}K(\sigma,R)^2\). Modulation allows any translate.
 
 \parthead{1. Does sampling preserve the leading constant?}
 For any compactly supported probability \(\sigma\) and the empirical probability \(\rho\) of \(n\) independent samples, the proposed bound for fixed \(R\ge1\), \(0<\epsilon\le1\), with probability at least \(3/4\), is
@@ -51,9 +51,10 @@ Start with density \(\psi^2\). At stage \(j\ge1\), put \(J=j+1,\ \delta=1/(\alph
  U_j\le (1+C J^{-1-\delta})U_{j-1}+C J^{-2},\qquad
  \alpha\delta+3(1+\delta)+2-8=-2 .
 \]
-The norms stay bounded. A weak limit has the estimate by Fatou, and lies in \(n\) cubes of side \(2h\) at every stage. This gives the upper dimension bound. Testing small balls gives the reverse bound. The Lorentz version increases \(n\) by the factor \(W_{dj}^2\) from (2) of the full draft, offsetting its extra cost in (6).
+The norms stay bounded. A weak limit inherits the estimate by Fatou. Its support lies in \(n\) cubes of side \(2h\) at every stage. This gives the upper dimension bound. Testing small balls gives the reverse bound. The Lorentz version increases \(n\) by the factor \(W_{dj}^2\) from (2) of the full draft, offsetting its extra cost in (6).
 
-\parthead{What remains to check}
-Is the freely supported endpoint already known for every \(\alpha\)? The precise formal statement is in \textit{Lean/Statement.lean}. Lean and Nanoda checked the proof. The match with the intended question and the novelty of the result await independent review.
+\parthead{Question for review}
+Is this combination of Lorentz bounds and decay already known for the same measure in every dimension? Lean and Nanoda checked the formal proof of \textit{Lorentz.lorentz\_extension} in \textit{Lean/Statement.lean}. Independent review of the statement and of priority is pending.
+
 \end{document}
 

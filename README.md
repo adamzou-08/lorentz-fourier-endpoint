@@ -4,20 +4,34 @@
 
 [One-page overview](Endpoint-Review.pdf) · [Six-page draft](LorentzEndpoint.pdf) · [Lean statement](Lean/Statement.lean) · [Verification log](REPLAY.log) · [中文核验说明](Verification-ZH.md)
 
-For a prescribed Hausdorff dimension $0<\alpha<d$, can a measure attain the Fourier extension bound at $p=2d/\alpha$? This project gives a proposed affirmative answer with freely chosen support in $\mathbb{R}^d$. The same measure works for every positive Lorentz index, including the ordinary Lebesgue endpoint.
+[Zixuan He, Theorem 1](https://doi.org/10.5281/zenodo.25029447) announced the ordinary strong endpoint for every intermediate Hausdorff dimension in a preprint posted on **10 December 2026**. This project does not claim priority for that endpoint. The question here is whether one measure can attain it with both Lorentz bounds and pointwise Fourier decay.
+
+For each integer $d\ge 1$ and each $0<\alpha<d$, set $p=2d/\alpha$. The construction gives a compactly supported probability measure $\mu$ on $\mathbb{R}^d$. Its support has Hausdorff and box dimension $\alpha$. **The same measure** satisfies both estimates below.
 
 $$
 \left\|\int e^{2\pi i x\cdot\xi}g(\xi)\,d\mu(\xi)\right\|_{L^{p,s}(\mathbb{R}^d)}
-\le C_s \|g\|_{L^2(\mu)},\qquad p=2d/\alpha,\quad 0<s\le\infty.
+\le C_s \|g\|_{L^2(\mu)},\qquad 0<s\le\infty,
 $$
+
+$$
+|\widehat{\mu}(x)|\le C(1+\|x\|)^{-\alpha/2}\qquad(x\in\mathbb{R}^d).
+$$
+
+The case $s=p$ is the ordinary Lebesgue estimate. For example, $s=1$ gives stronger integrability at the same exponent. The second estimate makes the support a Salem set.
 
 **AI contribution and review status.** Youran Zou initiated and directed the project and reran the verification locally. ChatGPT and Codex generated most of the mathematical argument, manuscript and Lean code. The formal statement passed Lean and Nanoda checks. Its correspondence with the intended problem, the exposition and priority await independent expert review. No claim of priority or endorsement is made.
 
-## Which question?
+## How this compares with earlier work
 
 [Ryou, p. 2](https://arxiv.org/pdf/2301.08651#page=2) states the general endpoint question in the introduction to a paper on the parabola. The support here is free to vary. Requiring it to lie on a prescribed parabola is a separate problem. The project concerns the existence part of [Łaba, Question 3.5](https://personal.math.ubc.ca/~ilaba/preprints/ICM-Proceedings-paper.pdf#page=7). It leaves open the general characterization of measures admitting such estimates.
 
-[Łaba and Wang, Theorem 2](https://arxiv.org/pdf/1607.08302#page=3) cover the strict range $p>2d/\alpha$. [Chen and Seeger, Theorem A](https://arxiv.org/pdf/1509.00460#page=2) attain the Lebesgue endpoint for $\alpha=d/m$ with integers $m\ge 2$. The sampling step adapts the greedy argument of [Burstein, Iosevich and Krause](https://arxiv.org/abs/2609.12566).
+[Łaba and Wang, Theorem 2](https://arxiv.org/pdf/1607.08302#page=3) cover the strict range $p>2d/\alpha$. [Chen and Seeger, Theorem A](https://arxiv.org/pdf/1509.00460#page=2) attain the Lebesgue endpoint for $\alpha=d/m$ with integers $m\ge 2$.
+
+[He, *The strong Fourier restriction endpoint at every intermediate Hausdorff dimension*](https://zenodo.org/records/25029447) (v1.0, Theorem 1) states the dual restriction bound with input exponent $2d/(2d-\alpha)$. He mixes random cyclic translates of sparse digit sets, invokes the iteration principle in [Jinjun Li, *Fourier Restriction Beyond Dimension Data*, Proposition 2.2](https://arxiv.org/pdf/2610.11227v2#page=7), and takes a product of one-dimensional measures. Li's separate moment criterion has a bounded frame hypothesis which He's sparse weights do not satisfy.
+
+The present construction alternates sampling and smoothing in the ambient space. It controls the extension operator and Fourier decay together. For $d\ge 2$, [Fraser, Corollary 5.1](https://arxiv.org/pdf/2405.05878v2#page=11) rules out a Salem set of intermediate dimension on a Cartesian product support of the form used by He. This observation concerns that product construction only. The sampling argument here adapts the greedy method of [Burstein, Iosevich and Krause](https://arxiv.org/abs/2609.12566).
+
+**Review question.** Does an earlier result give this combination of estimates for one measure at every prescribed dimension? The comparison concerns the statements of the cited papers. We have not independently verified the proofs in those papers.
 
 The [overview](Endpoint-Review.tex) illustrates the mechanism in ordinary $L^p$. The [full argument](LorentzEndpoint.tex) and Lean proof use a weighted norm and a larger sample size. Both PDFs were compiled with Tectonic 0.17.0. To rebuild them, run `tectonic Endpoint-Review.tex` and `tectonic LorentzEndpoint.tex`.
 
