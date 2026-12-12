@@ -1,0 +1,322 @@
+Modules 140
+Mathlib git revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Options -j1 --tstack=131072 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+PASS RearrBasic d23ff635be295a43a12032e8d2de7a178c18dedd43f2651f91aac070a2c73c8e
+'Lorentz.Net.sSup_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.normalized_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLDual 83408f382d93c5171552ff704f2c6a5b8704aa72605f7141e86eae55d5792a1b
+PASS WeakRearr 2691633d668cdf92e8b8c86fc8c8462a1e18071d6b4cab78334aee377c041b0d
+'Lorentz.Net.empirical_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLEmpirical a41621d8a275b790b8c6004339c2e4f0c7aa93b90502a7b88fa29a07cec81420
+'DJR.Greedy.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedyNet 3899aab4ebfca652522fea37e4b07d962a9e436738462204fd3abaf5fb068530
+PASS ComplexEntropy 088a246fef47960c9b5ce410986b730c5ca5bb52e6f903cbd1dec0f55c091bcb
+PASS WeakExtension f8ca7069d4c00fe88e64515c523cd1b6b28583f4bdfca3cecd1e22b64c1de447
+PASS GreedLStep 187ebfd975bb4c52882d01d19f826627f61c2e0c0ec2a9572135750c086ccefe
+PASS WeakLimit f7e002c58537bef0bec576ffe42867d491e5b4f70cb5e9eb4fd641088154adc8
+'DJR.Greedy.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MultiGreedy a62cd23a68d2e51cf8e01bab9ba04f40bd12ad32782e28d48da44689bf0b063f
+'Lorentz.Pair.chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairTail 6583e6bd764ba6e81d489f7773ef358e0232ec8d028e7e5def8316d563f1b22b
+'DJR.Greedy.log_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.Greedy.scaled_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuantitativeCover 1feb7363ff0124a425f67078aa7f784aeedfe2effae436456992a3a01e51fdfb
+PASS PairLevels d560ec6cfc11f576c7f9e81e2c4ed6e60ce018fad25eb308665ebf9358060216
+'DJR.Greedy.joint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS EntropyBound afd16960fb93f2d062891bb3b834a6f1842783d30ce9b24329f27490491efb0f
+PASS PairBudget aecdf2494562e0e690a7f2ff3958296639c904bc58563ace00f3bdbaaee8d857
+'Lorentz.Net.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.paired_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLNet b196929431d3bb7d7a6327d121536d16ac03071d5671e262d32bd90e4226629d
+PASS PairNet 0f743655f3752733700fa8331da404c6586600cc0669c16fd297dfdf31c4e391
+PASS PairArithmetic b9105469502d784e8112343a624a72c92b5db130f2e34e3a69cbf339113c2a4d
+PASS PairCombine 0ba84eed607531716a589dfb34356d066b3579193a8a6a04c5366b3f4a1af912
+PASS PairLaw 9d0dc3b5079df6fe999f629e12778b9ebad34fc7817bf7ae1b2acc0f442a9b0c
+'Lorentz.Pair.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairSelect 3283c0bddb98576d624b0519af9f2a92d756f04d48cc36baf66ba5537266aec2
+PASS PairFubini 683ce194535d3e5e7511df5c54d56e48a828bc3f6ca090a2c1a5c6f0184db445
+'Lorentz.Net.paired_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.paired_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLSplit 41287ee712aa2aad66295fa5583ecd372614ff00001f8a285bb9e02b490aad31
+'Lorentz.Net.failure_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.isOpen_empirical_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLBridge a68a179bd201b66d1e94074dd4bc00aab04111fe9aebeff2eb9208485dd885f9
+'Lorentz.Pair.ghost_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairVariance a3fabea0d59360edd5f54cdaded92b2a49f96d96e787d41430fa86146d52bcd1
+'Lorentz.Pair.iid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairIID cfc09310b8b44d0734da06da8d2421a27bb867e55ac5a503918e0acf002f65aa
+PASS NormCore dac3ad26f8718339a03f323a9178a934fbc8e109f8dc03a521ddce23e2240a15
+PASS RearrDsq 01c468c4e6031f73b1955e327e36d5a9ffcfd57fa7ffcb9fc9c8dc400ac11e5b
+'Lorentz.Net.operator_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.operator_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_operator_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLIID 5a5fd7a1d179d82a3a3e1eea34a6872ab6de05096292af3f0a702917b149b788
+'Lorentz.Net.sample_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLAdapter f5a7554e7f271ec9c03229f1014cbd05fbd616bdf5a24214d2c7ffafa2cf5aa9
+PASS NormSquare a71eb6d43a4ed95b55bcbfafe92b4488a6802405eb7710e061e6a3a402e8aa17
+PASS NormSeries 142579375c13c629c060e869da6bc8798350dd5e18fb114a70f3d281e9755221
+PASS RearrIntegral e16c233bcee94f3c2c20027045666d47da7b0cd8b35559d7a2fbd3f20feca51b
+PASS RearrX bf8899b98d289387f26bc771d41a9a61b2396e69df17e2adff310cc5fb0b4e2b
+PASS RearrWeights 448c113f1dc8eb3eb754badcef9839f7ad38689a95ddfb38554dbc713094f25b
+PASS RearrScale 8938ca3ebc9dc1b5463d4ade63185d920f1487f61eba361193f31999fc4e8f5c
+PASS RearrUniform 38406128444d9e4b1b759eb1a1980a9820f33defe9df9a9815f611770da5610c
+PASS DimFourier c09294978de70b9595fe1e0e7f415368940a09331694aae8abba3afbae2fc816
+PASS RearrExp 85302e25d3a905584568f19c0d90f82f31542aaeda976547ae4a804587db6c71
+PASS NormTriangle e25672209bc37689a628e0843d393e750c3f0f43229d3dd850de4b4044183108
+PASS NormEquiv 96e6738415047362b74c98b5ef71cf6c466b9fc11da6be348834728f6a497bc1
+PASS RearrVolume 5020e16c564adac6d560f1287e5fae259827b5fb1e4f89c6ab14961a7b659d2d
+PASS NormBonami 68f580b465f5b6fc7c4979a68f098a05f9260f5d18a9606012ee379948344bf4
+PASS NormSmooth 9f3c0d538078dca35b510d4cafc550dcdb69a366bb0b90670f953708f8a3ec0d
+PASS LocalEnergy b1b343e24cfdcaadedf1feb3083fa83291ae851fb596eea275aa0ce1a0b208a1
+PASS NormMidpoint 29f8e5102ee36e5aadc4408d66b91c26aaf51458942d08a4c353dc0871270584
+'Lorentz.Net.extension_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.local_failure_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLKernel e4204f7562a8bff330d748f32f0d588587319ccccf7191f3086c1a7c2037729d
+PASS NormBanach 313d60a7fa0ee2658dbf3314e5a15ae28c6a38ca1f4846577f9d39aa073f5c63
+PASS RearrPolynomial 054065784e005c9344808c5c48887e3dcd2ca245609071f4c4affc41b8f5b8aa
+PASS PolyWeight c34129f813ed8fd4da08f9fd5087b8e27016fbd41e6147142f81a25626f50ebb
+'Lorentz.Net.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_local_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLFourier 2a3d56b28a93f66b6f73d4cbe0c373495fe321db0e72cae6cef4c82097d51044
+PASS PolyEnergy 889de47d6a087d4e4895a402cf59aa469c166523f4ec7bf4792d19d05b527a61
+PASS DimBall 87a27726efe74cdb876f001ee9546ced05c5c110bad7fc6e44ec4e0ac4f6a0a3
+PASS DimGeometry aa36db1d355545012693e66b202acdf67807083017cb9ca73f830c4d69521edc
+'Lorentz.Net.extension_energyP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.local_failure_of_mapP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyKernel 6ba302e7a9eac85fa50a50d2cd0413325d6f79fab76eeca0af1a296019ec5dc8
+'Lorentz.Net.local_failureP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_local_sampleP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyFourier e37d16b226578865d3ff224628a7dfb3e89cd206f113495f0d5c389b5c0076de
+PASS WeakBall 32990b3c62872a6a2c9b684121f52fbe910e523f3cec3c463ef1cc8627a8ad4e
+PASS GlobalEnergy 5572fbcf4af351c942b8bc4f1c2d6240039e6a201916b292c7715277108192c5
+PASS UniformLimit 48c57cf0e16f0e7ea79981f25803dde2840ab80427bc1940a2bfd460cdf707b9
+PASS Iteration 02b0ef134cf4c33a7a4489947ffa344f5ac864b49b653c21dbc0cb0c99706449
+PASS DimDyadic 3b4be1aad578fe1ec1db5f26a63777671d811a2ae1d7f431b9e33b48d670a877
+PASS DimNest 736d2f71e3aaf4e7990abc275c6cac56e7dd0ee236b9a2517fe00ad1e3157471
+PASS RearrStage a3f871677ca03d51d1bc20f61eda5ebcef69044e339eea38d310d6e23ac33c72
+PASS SmoothSeries 3fd30bb4726409d2552182e9cd6b5ea4c8618539876acb831c8e4117693ea823
+PASS DimCover 8566870d22985bac2c2adfc9cf608f2e1882a80faf58733c7627acd0edf2ced8
+PASS CompactLimit cc45b50b21881d8d703b0f3de4e00d66f100316f899abfafb9befbb8fab934d1
+PASS SmoothConvolution 30f768a0502012407bfbb98fb044321b73ff54f5f7e5461ee09643d748259823
+PASS Cube 22b46a0bc8b9b435edf33f34419a7a78c2c6c5054a91fe583903ec0c90a0dd8f
+PASS DimConvolve 68d29373a4e8f5135e69f6181922c59a86e3867b6e0d59b394629f6f7a7c810f
+PASS RearrStageM b2af45d925419ded32be481ad7530e24bec8cebf68acb737341fef22ea8fd219
+PASS PairGrid fa59664e6f61bbb6e896c140671966c429c3330c6bd530787b922eb3a7231280
+PASS RearrStageCoeff 97135fd9162efaa1a83d64840047c04b49d77a23263832b836124062e87267e5
+PASS PairHoeffding b9f78dce1293aea65621eedc2171a3e0ae55f3448cffe35d27497824af417e89
+PASS RearrLoss 5423fd679dbdd70a744128beeae9b9ee47b9460b9c8ec872cd2d73348aeadf9b
+'Lorentz.Pair.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairComplex 6214dbbaf9f82837c4d9a5af1f3abf09841ff442514cbf5a99906dcf1d07120f
+PASS RearrIteration 16fa171463725e2a2f5aaa16f2ecd29f7484b7db88ad149fcf0eb4eac707ab2a
+'Lorentz.Pair.fourier_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairFourier 75a65ab25da3bebfd068cc408bd8a9aa21fc4202d3585c063c44bf775ea1277e
+PASS RearrBall 093dbfb61bb63dc4b8c91a3b0e2f96745d05f1dee38b59b1ca5fddf281432a27
+'Lorentz.Net.exists_dirac_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_stage_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_stage_sample_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GreedLStage 1e09de2d1fb044858ecbdeb2fd321f5fe1ff962ac8f7d884cb0206493d087e03
+'Lorentz.Pair.accuracy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairEntropy 653ccf4922835d94ae6253d45121ba61d6ba89076d7e3a9b14accd8e81baa14c
+PASS Construction b1c2daf488256d8f8d8a3710139d877375b58aba3288deaf4ea4383ecb8a9207
+'Lorentz.Pair.stageA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.stage_fourier_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.joint_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairStage dbf887c8a7c3ef93ca79f957628c901285c96cb1259770e2a3e3db746ee9b4fa
+PASS FrameDensity b9e7aefd81d9e251f857152144fcddd56431abab4bc4f05f2412da19d5072029
+PASS SmoothMain b212d4f7d25a2340031b41652f1cf0e3de917694046bb1dc2876a2dddb7dfe16
+PASS Joint a324f70f71d6fd0ab6e0a4964c0f38de50996785cfe71e0fec07d784596b94be
+PASS SmoothLattice 6b614d93f773f1fdf48284f605dd049584e5bd3379c6118061316740f5a0dcf7
+PASS Translate 2e8536a859b3941eeef8c431cd5845b8c8a58f931feabb46d85418c6ec15becc
+PASS SmoothWeight 008baf618ff8f08d84ff7db144a6c02f13234e5e1fb61f653b7089e27c0a1b9c
+PASS DimParseval b730c8f7a64960bfc4fa275f6b953526c5d13c6865aa6d0de1ed1552959fe38b
+PASS SmoothCubes db35666c5285c940f933a728175b587e867d9cc7f43429bf6551f0ec00e2c857
+'Lorentz.Pair.exists_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.phase_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairBump ca5f93651b13a4394318f98415de1d141ed681d9295f207a0669e5564a26d723
+PASS SmoothX 4cc9169a6bce085fe987fd22e372ce433c6f6b19bd315d2730f82bc23672ed46
+'Lorentz.Pair.freq_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.freq_damped' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairDamped 8e4c7740066f8ca0579dfc45926deb1b0358b3743f5e136f76bdcd4541f03e84
+PASS SmoothUniform 6b109f6617e5d446fda66467cbfbba77e0adabb36b189dd134d15238c8b869c4
+PASS SmoothFrame d3014c70c91860f9906f110cb853daf1d3563272d82d6f550ad9baf0779b510e
+'Lorentz.Pair.decay_from_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairIterate db4d1bd21ac9907bebe5d08b5adc2ff02a4cffebcb22b4d0138642f6d672f210
+PASS SmoothEmpirical 6818a83eb59db594070aa70335f97dd3afe831d633efba6cacdc1cccd2d1e675
+PASS FrameBuild b1b342775b0fea977a353ff50d79b481348c366ebcb879ed1cd39cd39567025c
+PASS FrameDecay 8be940e9aeb8284cab774af95e68c1006bc5019fb47b0738da2b26947fef2603
+PASS RearrDecayRatio 88d880578bf686ef66db1d97499888e8329a6b39b5f61735c50a413f3a3e7cf9
+PASS DimCritical 9539f62c539c026fcd39a2bf3036017e9b49e0abb6084d12b9dba08d340bb5a2
+PASS RearrDecay 9e6538fc2b7761a1d7e8d5eeae68c567d6808d5f867b9e2d2eb43fb0c5694a18
+'Lorentz.Pair.weak_fourier_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairDecay 34fc1f765b5b9e114ad598cfba4193ffa6c11e0e8d346fe7c5b91a37c2ea8def
+PASS RearrClassical 71b7fffd42f033c281d7569e4fef28e9076bd76c15c54624f8e28b250c26b423
+PASS DimObstruction a8f4a8f71e7d42cba8e75c8493450b39c5eae18cb598a81bf89f3c299e4f0a6c
+'Lorentz.Pair.FourierDecay.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairSalem e07764f89ce58e674832668bacf64d49325a8d23a3aa28c5382bdbffbccf3aa8
+'Lorentz.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.fourier_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MainEndpoint c1f411e3f76a5d57e17668f25a614bfc7298d62fcfb1ade3c5856263e33b6d6a
+PASS StrongLp 847a793034cdfcac21592343e53848d79aa710102cfc7f8ed170570be80f714b
+PASS PolyGlobal 41be9433a245ec00b8ebed5cefed23118a959f64861ecc2d6c4b77830f58d1a1
+'Lorentz.endpoint_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS EndpointGeometry 231a664c9a2a97ac81c08a5280a89cb3e34f1c0f1656fc52b1b53d4d71c9576a
+'Lorentz.lorentz_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Statement 3e07217e5a49a2adc7074c9f981bcf5d2b851954cfa14bf227510aef42e403e0
+PASS PolyStage b6b08525e0cbb9c09223a934266518f29622fab2582238726140cd540e5ab129
+'Lorentz.Pair.stageA_eqP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.stage_grid_costP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairScale d622a9f1efbb54d5d522afba1ff3fdf0c13e40a7288f456ce93d9d402de14c4a
+PASS PolyBall 96c653f1ee330cd33c4eb16ed12092afba01638370f0d9adf23a170e29981ec9
+PASS PolyStageM 3e61bd63cd97fe5c3923ab45033154284e98c6968bea8292554a3c8081e1833d
+'Lorentz.Net.exists_dirac_localP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_stage_sampleP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Net.exists_stage_sample_fourierP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolySample 28e89620a962ab9cb9a161cd9638e6c8917b9398b66ed9dd33127f32d7ff979e
+'Lorentz.Pair.stage_fourier_failureP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.joint_sampleP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairStage 5408e65a1bf0241ff786796cd8cf2b105510c1c10a99114d74f1345aca8a5948
+PASS PolyStageCoeff 1f626e8a335548ee77bfdaef6a84fd1d396a3dcbbf0c8d9e4737a136621b2ce7
+PASS PolyLoss 3beddd9196859ea1b52c14268e2884ebfe5cf31fcc7fde0834ab8bffb7699694
+'Lorentz.Pair.freq_dampedP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairDamped a38931348e6e4eb5467935dd079360fd5259aa5ce9b4c52d11350f161139ca48
+'Lorentz.Pair.decay_from_sumP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairIterate cb5341f5c42545bf7cdee99d51c4ddb3e0a8acb1dc10f8bd88f4023ef89180ad
+PASS PolyIteration 82d1c7ee1c790a60df18bf96b8bbddf9a5ab53d6b55c62f10f7641ae775eea2d
+PASS PolyDecayRatio 5abd216f635983e133479184d0d2244db876cb223efa3ef6843c2f83eafd13d0
+PASS PolyJoint 1033bde6ad75b663ae23ab8ebcd7421dfa51b20a515c1df629d949f155df2b53
+PASS PolyTranslate e499bc04f0fa76265fdf3db8ed3337da0d75c71acac2f0b7711b96943a16267f
+'Lorentz.Rearr.decay_lower_existsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Rearr.decay_sum_existsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyDecay 33eae2f6ec907f1c20610d1ce4b712e3edfb466dfa7089447d52f9fac94b70ab
+'Lorentz.Pair.weak_fourier_decayP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairDecay 0330108259cac306874b6c20c2287a8e5d43812c210a909a0654d2d2bfb5d52d
+PASS PolyUniform 9b8f333acdb36231dcabca2bb487f57419c16234f61f27fe7c4f8062967f8e40
+PASS PolyEmpirical 9d328ac280d60fbcfb3e75d6b0bbff3fc630efbea9e4f1a8d9e67cb577101f7b
+'Lorentz.Pair.FourierDecayP.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyPairSalem f68603f38133e6317eafd1c538f88035b008a6488cb3ba7149b91aa1a62f9496
+PASS DimPolynomial 3c38f34a432724675ede2a81ee0ad9481862db0d18140e94a8baf260c62dabfa
+'Lorentz.polynomial_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PolyEndpoint a3d3f993b1ca320b16c335e114c7466253c3496d09c57ef17709e3142d219ca2
+PASS GaussLower 4e7cee1626b3f4f0c557693e6bfa300fd0ba7ecc7de4f5ed054b76c1de4bbd34
+PASS GaussTransform f7a882e8124e8c0273736f2f24f757533e96dcbb1c32389fbcb50299d441dc85
+'Lorentz.gaussian_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.gaussian_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GaussianUpper da94cdb2c80d8dd4faa9bed926bdfe47487490cb07d094b5f375774b59d5c912
+PASS NormRestrict b6253c43e47b3102c16f0a58c6669588d197740fe59c54464e4d7c694fca8086
+PASS CoverCost 5d900b364d4ba96d6747dfcdaa2b87d25b1c6353450024aca2bd0f1a48a11f12
+PASS PolyCoverCost d241ff88c6d28a6b4084123a2557462ea2496ea8555b5167daeff2bad03dfc53
+PASS Consequences de6c06e270f8fd0952a2bf8210b89498627b39eb765663acbdac202a17a9f84b
+'Lorentz.lorentz_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.fourier_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.endpoint_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.polynomial_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.cover_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.cover_cost_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.cover_costP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.cover_cost_betaP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.cover_cost_powerP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Geom.no_smaller_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Rearr.measure_rearr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Norm.Xsq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.exponential_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.polynomial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Geom.upperBoxDim_eq_limsup_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.uniform_weak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.uniform_weak_limitP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit be59934b616cdf50663304652c81dc0bcb60bf5772ebb0508db62e1bbf9e41d4
+PASS strict Lean replay 140
+PASS axiom whitelist 17
+Kernel replay roots Lorentz.lorentz_extension Lorentz.fourier_extension Lorentz.endpoint_geometry Lorentz.polynomial_geometry Lorentz.cover_cost Lorentz.cover_cost_beta Lorentz.cover_costP Lorentz.cover_cost_betaP Lorentz.cover_cost_powerP Lorentz.Geom.no_smaller_weak Lorentz.Rearr.measure_rearr Lorentz.Norm.Xsq_indicator Lorentz.exponential_cost Lorentz.polynomial_cost Lorentz.Geom.upperBoxDim_eq_limsup_of_compact Lorentz.uniform_weak_limit Lorentz.uniform_weak_limitP
+Export bytes 465535180
+Lean default kernel accepts the solution
+PASS leanchecker
+theorem Lorentz.lorentz_extension :
+  forall {d : Nat} {α : Real},
+  LT.lt (OfNat.ofNat 0) α → LT.lt α (Nat.cast d) → Exists
+    (fun (μ : MeasureTheory.ProbabilityMeasure (EuclideanSpace Real (Fin d))) =>
+    let m : MeasureTheory.Measure (EuclideanSpace Real (Fin d)) := MeasureTheory.ProbabilityMeasure.toMeasure μ;
+    let F : Set (EuclideanSpace Real (Fin d)) := MeasureTheory.Measure.support m;
+    let p : Real := HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Nat.cast d)) α;
+    let E : (EuclideanSpace Real (Fin d) → Complex) → EuclideanSpace Real (Fin d) → Complex :=
+      fun (g : EuclideanSpace Real (Fin d) → Complex) (x : EuclideanSpace Real (Fin d)) =>
+      MeasureTheory.integral m
+        (fun (ξ : EuclideanSpace Real (Fin d)) =>
+        HMul.hMul
+          (Complex.exp
+            (HMul.hMul (Complex.ofReal (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Inner.inner Real x ξ)))
+              Complex.I)) (g ξ));
+    let q : (EuclideanSpace Real (Fin d) → Complex) → Real → Real :=
+      fun (g : EuclideanSpace Real (Fin d) → Complex) (t : Real) =>
+      InfSet.sInf
+        (Set.ofPred
+          (fun (a : Real) =>
+          And (LE.le (OfNat.ofNat 0) a)
+            (LE.le
+              (DFunLike.coe MeasureTheory.MeasureSpace.volume
+                (Set.ofPred (fun (x : EuclideanSpace Real (Fin d)) => LT.lt a (Norm.norm (E g x)))))
+              (ENNReal.ofReal t))));
+    And (IsCompact F)
+      (And (Eq (DFunLike.coe m F) (OfNat.ofNat 1))
+        (And (Eq (dimH F) (ENNReal.ofReal α))
+          (And
+            (Filter.Tendsto
+              (fun (r : Real) =>
+              HDiv.hDiv (Real.log (Nat.cast (ENat.toNat (Metric.externalCoveringNumber (Real.toNNReal r) F))))
+                (Neg.neg (Real.log r))) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds α))
+            (And
+              (forall (s : Real),
+              LT.lt (OfNat.ofNat 0) s → Exists
+                (fun (C : Real) =>
+                And (LT.lt (OfNat.ofNat 0) C)
+                  (forall (g : EuclideanSpace Real (Fin d) → Complex),
+                  MeasureTheory.MemLp g (OfNat.ofNat 2) m → LE.le
+                    (MeasureTheory.lintegral
+                      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+                      (fun (t : Real) =>
+                      ENNReal.ofReal
+                        (HDiv.hDiv (HPow.hPow (HMul.hMul (HPow.hPow t (HDiv.hDiv (OfNat.ofNat 1) p)) (q g t)) s) t)))
+                    (ENNReal.ofReal (HMul.hMul C (HPow.hPow (MeasureTheory.lpNorm g (OfNat.ofNat 2) m) s))))))
+              (And
+                (Exists
+                  (fun (C : Real) =>
+                  And (LT.lt (OfNat.ofNat 0) C)
+                    (forall (g : EuclideanSpace Real (Fin d) → Complex)
+                      (a._@._internal._hyg.0 : MeasureTheory.MemLp g (OfNat.ofNat 2) m) (t : Real),
+                    LT.lt (OfNat.ofNat 0) t → LE.le (HMul.hMul (HPow.hPow t (HDiv.hDiv (OfNat.ofNat 1) p)) (q g t))
+                      (HMul.hMul C (MeasureTheory.lpNorm g (OfNat.ofNat 2) m)))))
+                (And
+                  (Exists
+                    (fun (C : Real) =>
+                    And (LT.lt (OfNat.ofNat 0) C)
+                      (forall (g : EuclideanSpace Real (Fin d) → Complex),
+                      MeasureTheory.MemLp g (OfNat.ofNat 2) m → And
+                        (MeasureTheory.MemLp (E g) (ENNReal.ofReal p) MeasureTheory.MeasureSpace.volume)
+                        (LE.le (MeasureTheory.lpNorm (E g) (ENNReal.ofReal p) MeasureTheory.MeasureSpace.volume)
+                          (HMul.hMul C (MeasureTheory.lpNorm g (OfNat.ofNat 2) m))))))
+                  (And
+                    (Exists
+                      (fun (C : Real) =>
+                      And (LT.lt (OfNat.ofNat 0) C)
+                        (forall (x : EuclideanSpace Real (Fin d)),
+                        LE.le
+                          (Norm.norm
+                            (E
+                              (fun (x._@.Statement.3243058045._hygCtx._hyg.603 : EuclideanSpace Real (Fin d)) =>
+                              OfNat.ofNat 1) (Neg.neg x)))
+                          (HMul.hMul C
+                            (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (Norm.norm x))
+                              (Neg.neg (HDiv.hDiv α (OfNat.ofNat 2))))))))
+                    (Not
+                      (MeasureTheory.SigmaFinite
+                        (MeasureTheory.Measure.restrict (MeasureTheory.Measure.hausdorffMeasure α) F))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 62180 declarations with no errors
+PASS Nanoda

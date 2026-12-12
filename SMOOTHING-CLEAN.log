@@ -1,0 +1,89 @@
+lean: OK
+leanexport: OK
+leanchecker: OK
+nanoda_bin: OK
+Modules 38
+Mathlib git revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Options -j1 --tstack=131072 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+PASS RearrBasic d23ff635be295a43a12032e8d2de7a178c18dedd43f2651f91aac070a2c73c8e
+PASS SmoothSeries 3fd30bb4726409d2552182e9cd6b5ea4c8618539876acb831c8e4117693ea823
+PASS WeakRearr 2691633d668cdf92e8b8c86fc8c8462a1e18071d6b4cab78334aee377c041b0d
+PASS SmoothMain b212d4f7d25a2340031b41652f1cf0e3de917694046bb1dc2876a2dddb7dfe16
+PASS SmoothLattice 6b614d93f773f1fdf48284f605dd049584e5bd3379c6118061316740f5a0dcf7
+PASS WeakExtension f8ca7069d4c00fe88e64515c523cd1b6b28583f4bdfca3cecd1e22b64c1de447
+PASS SmoothWeight 008baf618ff8f08d84ff7db144a6c02f13234e5e1fb61f653b7089e27c0a1b9c
+PASS FrameDensity b9e7aefd81d9e251f857152144fcddd56431abab4bc4f05f2412da19d5072029
+PASS SmoothConvolution 30f768a0502012407bfbb98fb044321b73ff54f5f7e5461ee09643d748259823
+PASS SmoothCubes db35666c5285c940f933a728175b587e867d9cc7f43429bf6551f0ec00e2c857
+PASS NormCore dac3ad26f8718339a03f323a9178a934fbc8e109f8dc03a521ddce23e2240a15
+PASS RearrIntegral e16c233bcee94f3c2c20027045666d47da7b0cd8b35559d7a2fbd3f20feca51b
+PASS RearrDsq 01c468c4e6031f73b1955e327e36d5a9ffcfd57fa7ffcb9fc9c8dc400ac11e5b
+PASS NormSquare a71eb6d43a4ed95b55bcbfafe92b4488a6802405eb7710e061e6a3a402e8aa17
+PASS NormSeries 142579375c13c629c060e869da6bc8798350dd5e18fb114a70f3d281e9755221
+PASS RearrWeights 448c113f1dc8eb3eb754badcef9839f7ad38689a95ddfb38554dbc713094f25b
+PASS SmoothX 4cc9169a6bce085fe987fd22e372ce433c6f6b19bd315d2730f82bc23672ed46
+PASS RearrX bf8899b98d289387f26bc771d41a9a61b2396e69df17e2adff310cc5fb0b4e2b
+PASS RearrUniform 38406128444d9e4b1b759eb1a1980a9820f33defe9df9a9815f611770da5610c
+PASS RearrScale 8938ca3ebc9dc1b5463d4ade63185d920f1487f61eba361193f31999fc4e8f5c
+PASS RearrExp 85302e25d3a905584568f19c0d90f82f31542aaeda976547ae4a804587db6c71
+PASS DimParseval b730c8f7a64960bfc4fa275f6b953526c5d13c6865aa6d0de1ed1552959fe38b
+PASS RearrVolume 5020e16c564adac6d560f1287e5fae259827b5fb1e4f89c6ab14961a7b659d2d
+'Lorentz.Pair.exists_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.Pair.phase_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PairBump ca5f93651b13a4394318f98415de1d141ed681d9295f207a0669e5564a26d723
+PASS LocalEnergy b1b343e24cfdcaadedf1feb3083fa83291ae851fb596eea275aa0ce1a0b208a1
+PASS RearrPolynomial 054065784e005c9344808c5c48887e3dcd2ca245609071f4c4affc41b8f5b8aa
+PASS Translate 2e8536a859b3941eeef8c431cd5845b8c8a58f931feabb46d85418c6ec15becc
+PASS Cube 22b46a0bc8b9b435edf33f34419a7a78c2c6c5054a91fe583903ec0c90a0dd8f
+PASS PolyWeight c34129f813ed8fd4da08f9fd5087b8e27016fbd41e6147142f81a25626f50ebb
+PASS PolyEnergy 889de47d6a087d4e4895a402cf59aa469c166523f4ec7bf4792d19d05b527a61
+PASS SmoothUniform 6b109f6617e5d446fda66467cbfbba77e0adabb36b189dd134d15238c8b869c4
+PASS PolyTranslate e499bc04f0fa76265fdf3db8ed3337da0d75c71acac2f0b7711b96943a16267f
+PASS SmoothFrame d3014c70c91860f9906f110cb853daf1d3563272d82d6f550ad9baf0779b510e
+PASS PolyUniform 9b8f333acdb36231dcabca2bb487f57419c16234f61f27fe7c4f8062967f8e40
+PASS SmoothEmpirical 6818a83eb59db594070aa70335f97dd3afe831d633efba6cacdc1cccd2d1e675
+PASS FrameBuild b1b342775b0fea977a353ff50d79b481348c366ebcb879ed1cd39cd39567025c
+PASS PolyEmpirical 9d328ac280d60fbcfb3e75d6b0bbff3fc630efbea9e4f1a8d9e67cb577101f7b
+'Lorentz.Smooth.general_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GeneralSmoothing 011cc90584018bb80d3ea1febc2d795dc7d7bcb17f8dc2c2712930779586084a
+PASS strict Lean replay 38
+ 359106500
+Lean default kernel accepts the solution
+PASS leanchecker
+theorem Lorentz.Smooth.general_smoothing :
+  forall {d : Nat} (φ : SchwartzMap (Lorentz.Space d) Complex),
+  (forall (z : Lorentz.Space d),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (Norm.norm z) → Eq (DFunLike.coe φ z) (OfNat.ofNat 0)) →
+  (forall (hn :
+      Eq
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (z : Lorentz.Space d) => HPow.hPow (Norm.norm (DFunLike.coe φ z)) (OfNat.ofNat 2))) (OfNat.ofNat 1))
+    (a : Real),
+  Exists
+    (fun (B : Real) =>
+    And (LT.lt (OfNat.ofNat 0) B)
+      (forall (ρ : MeasureTheory.ProbabilityMeasure (Lorentz.Space d)) (h : Real),
+      LT.lt (OfNat.ofNat 0) h → Exists
+        (fun (σ : MeasureTheory.ProbabilityMeasure (Lorentz.Space d)) =>
+        And (Lorentz.Smooth.IsSmoothing ρ (Lorentz.Smooth.bumpLaw (DFunLike.coe φ) _) σ h)
+          (forall (p L U : Real),
+          LT.lt (OfNat.ofNat 2) p → LE.le (OfNat.ofNat 1) L → LE.le (OfNat.ofNat 0) U → And
+            (Lorentz.LocalEstimate (MeasureTheory.ProbabilityMeasure.toMeasure ρ)
+                (Lorentz.cube (HDiv.hDiv L (HMul.hMul (OfNat.ofNat 2) h))) p U →
+            Lorentz.UniformEstimate (MeasureTheory.ProbabilityMeasure.toMeasure σ) p
+              (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv B (HPow.hPow L a))) U))
+            (Lorentz.LocalEstimateP (MeasureTheory.ProbabilityMeasure.toMeasure ρ)
+                (Lorentz.cube (HDiv.hDiv L (HMul.hMul (OfNat.ofNat 2) h))) p U →
+            Lorentz.UniformEstimateP (MeasureTheory.ProbabilityMeasure.toMeasure σ) p
+              (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv B (HPow.hPow L a))) U))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 52492 declarations with no errors
+PASS Nanoda

@@ -1,0 +1,524 @@
+{
+  "RearrBasic": [],
+  "WeakRearr": [
+    "RearrBasic"
+  ],
+  "WeakExtension": [
+    "WeakRearr"
+  ],
+  "WeakLimit": [
+    "WeakExtension"
+  ],
+  "GreedLDual": [],
+  "GreedLEmpirical": [
+    "GreedLDual"
+  ],
+  "GreedyNet": [],
+  "ComplexEntropy": [
+    "GreedyNet"
+  ],
+  "GreedLStep": [
+    "ComplexEntropy"
+  ],
+  "MultiGreedy": [
+    "GreedyNet"
+  ],
+  "QuantitativeCover": [
+    "ComplexEntropy",
+    "MultiGreedy"
+  ],
+  "EntropyBound": [
+    "QuantitativeCover"
+  ],
+  "GreedLNet": [
+    "EntropyBound",
+    "GreedLStep"
+  ],
+  "PairTail": [],
+  "PairLevels": [
+    "PairTail"
+  ],
+  "PairBudget": [
+    "PairTail"
+  ],
+  "PairNet": [
+    "PairBudget",
+    "PairLevels"
+  ],
+  "PairCombine": [
+    "PairNet"
+  ],
+  "PairSelect": [
+    "PairCombine"
+  ],
+  "GreedLSplit": [
+    "GreedLNet",
+    "PairSelect"
+  ],
+  "PairArithmetic": [
+    "PairTail"
+  ],
+  "GreedLBridge": [
+    "GreedLEmpirical",
+    "GreedLSplit",
+    "PairArithmetic"
+  ],
+  "PairLaw": [
+    "PairTail"
+  ],
+  "PairFubini": [
+    "PairLaw"
+  ],
+  "PairVariance": [
+    "PairLaw"
+  ],
+  "PairIID": [
+    "PairArithmetic",
+    "PairFubini",
+    "PairVariance"
+  ],
+  "GreedLIID": [
+    "GreedLBridge",
+    "PairIID"
+  ],
+  "GreedLAdapter": [
+    "GreedLIID"
+  ],
+  "NormCore": [],
+  "RearrDsq": [
+    "NormCore",
+    "RearrBasic"
+  ],
+  "NormSquare": [
+    "NormCore"
+  ],
+  "NormSeries": [
+    "NormSquare"
+  ],
+  "RearrX": [
+    "NormSeries",
+    "RearrDsq"
+  ],
+  "RearrScale": [
+    "RearrX"
+  ],
+  "RearrIntegral": [
+    "RearrBasic"
+  ],
+  "RearrWeights": [],
+  "RearrUniform": [
+    "RearrIntegral",
+    "RearrWeights"
+  ],
+  "RearrExp": [
+    "RearrUniform",
+    "RearrX"
+  ],
+  "RearrVolume": [
+    "RearrExp",
+    "RearrScale"
+  ],
+  "LocalEnergy": [
+    "RearrVolume",
+    "WeakExtension"
+  ],
+  "DimFourier": [
+    "GreedLDual",
+    "WeakExtension"
+  ],
+  "GreedLKernel": [
+    "DimFourier",
+    "GreedLAdapter",
+    "LocalEnergy"
+  ],
+  "NormTriangle": [
+    "NormSeries"
+  ],
+  "NormEquiv": [
+    "NormTriangle"
+  ],
+  "NormBonami": [],
+  "NormSmooth": [
+    "NormSeries"
+  ],
+  "NormMidpoint": [
+    "NormBonami",
+    "NormSmooth"
+  ],
+  "NormBanach": [
+    "GreedLStep",
+    "NormEquiv",
+    "NormMidpoint"
+  ],
+  "GreedLFourier": [
+    "GreedLKernel",
+    "NormBanach"
+  ],
+  "RearrPolynomial": [
+    "RearrUniform"
+  ],
+  "PolyWeight": [
+    "RearrPolynomial",
+    "RearrVolume"
+  ],
+  "PolyEnergy": [
+    "LocalEnergy",
+    "PolyWeight"
+  ],
+  "PolyKernel": [
+    "GreedLKernel",
+    "PolyEnergy",
+    "PolyWeight"
+  ],
+  "PolyFourier": [
+    "GreedLFourier",
+    "PolyKernel"
+  ],
+  "UniformLimit": [
+    "PolyFourier",
+    "WeakLimit"
+  ],
+  "DimBall": [
+    "WeakExtension"
+  ],
+  "DimGeometry": [],
+  "WeakBall": [
+    "DimBall",
+    "DimGeometry"
+  ],
+  "GlobalEnergy": [
+    "LocalEnergy",
+    "WeakBall",
+    "WeakLimit"
+  ],
+  "DimDyadic": [
+    "DimGeometry"
+  ],
+  "DimNest": [
+    "DimDyadic",
+    "WeakExtension"
+  ],
+  "DimCover": [
+    "DimDyadic"
+  ],
+  "Iteration": [],
+  "RearrStage": [
+    "Iteration",
+    "RearrVolume"
+  ],
+  "CompactLimit": [
+    "DimCover",
+    "DimNest",
+    "GlobalEnergy",
+    "RearrStage"
+  ],
+  "SmoothSeries": [],
+  "SmoothConvolution": [
+    "SmoothSeries",
+    "WeakExtension"
+  ],
+  "DimConvolve": [
+    "GreedLEmpirical",
+    "SmoothConvolution"
+  ],
+  "Cube": [
+    "LocalEnergy"
+  ],
+  "RearrStageM": [
+    "RearrStage"
+  ],
+  "RearrStageCoeff": [
+    "RearrStageM"
+  ],
+  "RearrLoss": [
+    "RearrStageCoeff"
+  ],
+  "PairGrid": [
+    "WeakExtension"
+  ],
+  "PairHoeffding": [
+    "PairLaw"
+  ],
+  "PairComplex": [
+    "GreedLEmpirical",
+    "PairHoeffding"
+  ],
+  "PairFourier": [
+    "PairComplex",
+    "PairGrid"
+  ],
+  "GreedLStage": [
+    "Cube",
+    "GreedLFourier",
+    "PairFourier",
+    "RearrLoss"
+  ],
+  "RearrIteration": [
+    "GreedLFourier",
+    "RearrLoss"
+  ],
+  "Construction": [
+    "CompactLimit",
+    "DimConvolve",
+    "GreedLStage",
+    "RearrIteration"
+  ],
+  "PairEntropy": [
+    "PairFourier",
+    "RearrStage"
+  ],
+  "PairStage": [
+    "GreedLStage",
+    "PairEntropy"
+  ],
+  "RearrBall": [
+    "DimDyadic",
+    "GlobalEnergy",
+    "RearrVolume",
+    "WeakBall"
+  ],
+  "Joint": [
+    "Construction",
+    "PairStage",
+    "RearrBall"
+  ],
+  "FrameDensity": [
+    "WeakExtension"
+  ],
+  "SmoothMain": [
+    "SmoothSeries"
+  ],
+  "SmoothLattice": [
+    "SmoothMain"
+  ],
+  "SmoothWeight": [
+    "SmoothLattice"
+  ],
+  "SmoothCubes": [
+    "SmoothWeight"
+  ],
+  "SmoothX": [
+    "NormSeries",
+    "SmoothCubes"
+  ],
+  "Translate": [
+    "LocalEnergy"
+  ],
+  "SmoothUniform": [
+    "Cube",
+    "SmoothConvolution",
+    "SmoothX",
+    "Translate"
+  ],
+  "SmoothFrame": [
+    "SmoothUniform"
+  ],
+  "DimParseval": [
+    "WeakExtension"
+  ],
+  "PairBump": [
+    "WeakExtension"
+  ],
+  "FrameBuild": [
+    "DimParseval",
+    "FrameDensity",
+    "PairBump",
+    "SmoothFrame"
+  ],
+  "FrameDecay": [
+    "FrameBuild",
+    "PairFourier"
+  ],
+  "SmoothEmpirical": [
+    "SmoothFrame"
+  ],
+  "PairDamped": [
+    "DimDyadic",
+    "PairStage",
+    "SmoothConvolution"
+  ],
+  "PairIterate": [
+    "PairDamped"
+  ],
+  "RearrDecayRatio": [
+    "DimDyadic",
+    "PairStage"
+  ],
+  "RearrDecay": [
+    "RearrDecayRatio"
+  ],
+  "PairDecay": [
+    "PairIterate",
+    "RearrDecay"
+  ],
+  "PairSalem": [
+    "PairDecay"
+  ],
+  "DimCritical": [
+    "DimDyadic"
+  ],
+  "RearrClassical": [
+    "RearrBall",
+    "RearrPolynomial"
+  ],
+  "DimObstruction": [
+    "WeakBall"
+  ],
+  "MainEndpoint": [
+    "Construction",
+    "DimObstruction",
+    "FrameBuild",
+    "RearrClassical",
+    "SmoothEmpirical"
+  ],
+  "EndpointGeometry": [
+    "DimCritical",
+    "FrameDecay",
+    "Joint",
+    "MainEndpoint",
+    "PairDecay",
+    "PairSalem",
+    "SmoothEmpirical",
+    "UniformLimit"
+  ],
+  "StrongLp": [
+    "DimObstruction",
+    "GlobalEnergy"
+  ],
+  "Statement": [
+    "EndpointGeometry",
+    "StrongLp"
+  ],
+  "PolyGlobal": [
+    "MainEndpoint",
+    "PolyEnergy"
+  ],
+  "PolyStage": [
+    "PolyWeight",
+    "RearrStage"
+  ],
+  "PolyPairScale": [
+    "PairStage",
+    "PolyStage"
+  ],
+  "PolySample": [
+    "GreedLStage",
+    "PolyFourier",
+    "PolyStage"
+  ],
+  "PolyPairStage": [
+    "PolyPairScale",
+    "PolySample"
+  ],
+  "PolyStageM": [
+    "PolyStage",
+    "RearrStageM"
+  ],
+  "PolyStageCoeff": [
+    "PolyStageM",
+    "RearrStageCoeff"
+  ],
+  "PolyLoss": [
+    "PolyStageCoeff",
+    "RearrLoss"
+  ],
+  "PolyIteration": [
+    "PolyFourier",
+    "PolyLoss"
+  ],
+  "PolyJoint": [
+    "Joint",
+    "PolyGlobal",
+    "PolyIteration",
+    "PolyPairStage"
+  ],
+  "PolyBall": [
+    "PolyWeight",
+    "RearrBall"
+  ],
+  "PolyPairDamped": [
+    "PairDamped",
+    "PolyPairScale"
+  ],
+  "PolyPairIterate": [
+    "PairIterate",
+    "PolyPairDamped"
+  ],
+  "PolyDecayRatio": [
+    "PolyPairScale",
+    "RearrDecayRatio"
+  ],
+  "PolyDecay": [
+    "PolyDecayRatio"
+  ],
+  "PolyPairDecay": [
+    "PolyDecay",
+    "PolyPairIterate"
+  ],
+  "PolyPairSalem": [
+    "PolyPairDecay"
+  ],
+  "PolyTranslate": [
+    "PolyEnergy",
+    "Translate"
+  ],
+  "PolyUniform": [
+    "PolyTranslate",
+    "SmoothUniform"
+  ],
+  "PolyEmpirical": [
+    "PolyUniform",
+    "SmoothEmpirical"
+  ],
+  "PolyEndpoint": [
+    "EndpointGeometry",
+    "PolyBall",
+    "PolyEmpirical",
+    "PolyJoint",
+    "PolyPairSalem",
+    "UniformLimit"
+  ],
+  "DimPolynomial": [
+    "DimCover"
+  ],
+  "GaussLower": [
+    "DimCover",
+    "WeakExtension"
+  ],
+  "GaussTransform": [
+    "WeakExtension"
+  ],
+  "GaussianUpper": [
+    "LocalEnergy"
+  ],
+  "CoverCost": [
+    "GaussLower",
+    "GaussTransform",
+    "GaussianUpper"
+  ],
+  "PolyCoverCost": [
+    "CoverCost",
+    "PolyEnergy"
+  ],
+  "Consequences": [
+    "DimPolynomial",
+    "PolyCoverCost",
+    "PolyEndpoint",
+    "Statement"
+  ],
+  "NormRestrict": [
+    "NormCore"
+  ],
+  "Audit": [
+    "Consequences",
+    "CoverCost",
+    "NormRestrict",
+    "PolyCoverCost",
+    "PolyEndpoint",
+    "Statement"
+  ],
+  "GeneralSmoothing": [
+    "FrameBuild",
+    "PolyEmpirical"
+  ]
+}

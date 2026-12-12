@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=24mm,top=23mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\DeclareMathSizes{10}{10}{7}{7}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\small REVIEW GUIDE \qquad / \qquad FOURIER EXTENSION \hfil 12 DECEMBER 2026}\vskip4pt\hrule height .55pt}}
+\def\@oddfoot{\vbox{\hrule height .25pt\vskip5pt\hbox to\textwidth{\small AI-GENERATED ARGUMENT \hfil UNREVIEWED \hfil \thepage}}}
+\makeatother
+\newcommand{\parthead}[1]{\par\addvspace{10pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{1pt}\nobreak}
+\begin{document}
+\linespread{1.05}\selectfont
+{\large\bfseries Can a measure attain the dimensional Fourier extension endpoint?\par}
+{\itshape Youran Zou, project lead. ChatGPT and Codex generated most of the argument, text and Lean code.\par}
+\medskip
+\textbf{Question.} For every \(0<\alpha<d\), can a compactly supported probability \(\mu\) on \(\mathbb R^d\) have \(\dim_H(\operatorname{supp}\mu)=\alpha\) and satisfy
+\[
+ \|E_\mu g\|_{L^p(\mathbb R^d)}\le C\|g\|_{L^2(\mu)},\qquad
+ p=2d/\alpha,\qquad E_\mu g(x)=\int e^{2\pi i x\cdot \xi}g(\xi)\,d\mu(\xi)?
+\]
+Ryou (arXiv:2301.08651, p.~2) asks this with freely chosen support. \L{}aba and Wang (arXiv:1607.08302, Theorem~2) obtain the open range. Chen and Seeger (arXiv:1509.00460, Theorem~A) reach the endpoint for \(\alpha=d/m\), \(m=2,3,\ldots\).
+
+The Lean theorem \textit{Lorentz.lorentz\_extension} gives one measure for all \(L^{p,s}\), \(0<s\le\infty\). This outline illustrates the method in ordinary \(L^p\). The formal proof uses the weighted norm and larger sample size of the full draft. Below \(K(\sigma,R)\) is the \(L^2(\sigma)\) to \(L^p\) extension norm on a cube of side \(R\), with Lebesgue measure. Modulation allows any translate. Put \(U(\sigma)=\sup_{R>0}K(\sigma,R)^2\).
+
+\parthead{1. Does sampling preserve the leading constant?}
+For any compactly supported probability \(\sigma\) and the empirical probability \(\rho\) of \(n\) independent samples, the proposed bound for fixed \(R\ge1\), \(0<\epsilon\le1\), with probability at least \(3/4\), is
+\[
+ K(\rho,R)^2\le (1+\epsilon)K(\sigma,R)^2+
+       C_p R^{2d/p}\epsilon^{-3}\log^2(en)/n . \tag{A}
+\]
+See (9)--(13) of the draft. In the unit ball of the dual of normalized \(L^p\), a greedy argument gives log covering number \(O_p(u^{-2}\log(en))\) for evaluations on \(2n\) exponentials, with sup error \(u\). Pool two samples and swap the pairs independently. At threshold \(v\), use a net at accuracy \(\tau v\), \(\tau\asymp\epsilon\). The additive count error is \(O_p(\tau^{-3}v^{-2}\log(en))\). Integrate over levels spaced by \(1+\tau\). Chebyshev for the second sample is needed only for one witness selected from a countable dense family using the first sample alone.
+
+\parthead{2. Can smoothing globalize the bound without a fixed loss?}
+Let \(\psi\) be a real smooth bump supported in the ball of radius \(1/4\) about zero, \(\|\psi\|_2=1\), and set \(\phi_h(\xi)=h^{-d}\psi(\xi/h)^2\). For \(L\ge16,\ A>0,\ h>0\), the proposed estimate is
+\[
+ U(\rho*\phi_h)\le (1+C_{A,p,d,\psi}L^{-A})K(\rho,L/h)^2 . \tag{B}
+\]
+See (14)--(17) of the draft. Expanding \(g(\xi+hz)\psi(z)\) in Fourier series gives coefficients \(c_k\) with \(\sum_k\|c_k\|_{L^2(\rho)}^2=\|g\|_{L^2(\rho*\phi_h)}^2\). Parseval also gives \(\sum_k|\widehat\psi(y-k)|^2=1\). Weighted Cauchy--Schwarz retains this leading one. The central cube of each mode is charged once and all other cubes are paid for by rapid decay.
+
+\parthead{3. How the estimates combine}
+Start with density \(\psi^2\). At stage \(j\ge1\), put \(J=j+1,\ \delta=1/(\alpha+3),\ h=2^{-j},\ L=16+J^\delta,\ \epsilon=J^{-1-\delta}\) and \(n=\lceil 2^{\alpha j}J^8\rceil\). Sample from the previous measure and smooth. Taking \(A=2/\delta\), the squared norms obey
+\[
+ U_j\le (1+C J^{-1-\delta})U_{j-1}+C J^{-2},\qquad
+ \alpha\delta+3(1+\delta)+2-8=-2 .
+\]
+The norms stay bounded. A weak limit has the estimate by Fatou, and lies in \(n\) cubes of side \(2h\) at every stage. This gives the upper dimension bound. Testing small balls gives the reverse bound. The Lorentz version increases \(n\) by the factor \(W_{dj}^2\) from (2) of the full draft, offsetting its extra cost in (6).
+
+\parthead{What remains to check}
+Is the freely supported endpoint already known for every \(\alpha\)? The precise formal statement is in \textit{Lean/Statement.lean}. Lean and Nanoda checked the proof. The match with the intended question and the novelty of the result await independent review.
+\end{document}
+

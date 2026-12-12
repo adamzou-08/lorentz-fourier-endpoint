@@ -1,0 +1,13 @@
+name = "lorentzendpoint"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Audit"
+srcDir = "Lean"
+roots = ["Audit", "CompactLimit", "ComplexEntropy", "Consequences", "Construction", "CoverCost", "Cube", "DimBall", "DimConvolve", "DimCover", "DimCritical", "DimDyadic", "DimFourier", "DimGeometry", "DimNest", "DimObstruction", "DimParseval", "DimPolynomial", "EndpointGeometry", "EntropyBound", "FrameBuild", "FrameDecay", "FrameDensity", "GaussLower", "GaussTransform", "GaussianUpper", "GeneralSmoothing", "GlobalEnergy", "GreedLAdapter", "GreedLBridge", "GreedLDual", "GreedLEmpirical", "GreedLFourier", "GreedLIID", "GreedLKernel", "GreedLNet", "GreedLSplit", "GreedLStage", "GreedLStep", "GreedyNet", "Iteration", "Joint", "LocalEnergy", "MainEndpoint", "MultiGreedy", "NormBanach", "NormBonami", "NormCore", "NormEquiv", "NormMidpoint", "NormRestrict", "NormSeries", "NormSmooth", "NormSquare", "NormTriangle", "PairArithmetic", "PairBudget", "PairBump", "PairCombine", "PairComplex", "PairDamped", "PairDecay", "PairEntropy", "PairFourier", "PairFubini", "PairGrid", "PairHoeffding", "PairIID", "PairIterate", "PairLaw", "PairLevels", "PairNet", "PairSalem", "PairSelect", "PairStage", "PairTail", "PairVariance", "PolyBall", "PolyCoverCost", "PolyDecay", "PolyDecayRatio", "PolyEmpirical", "PolyEndpoint", "PolyEnergy", "PolyFourier", "PolyGlobal", "PolyIteration", "PolyJoint", "PolyKernel", "PolyLoss", "PolyPairDamped", "PolyPairDecay", "PolyPairIterate", "PolyPairSalem", "PolyPairScale", "PolyPairStage", "PolySample", "PolyStage", "PolyStageCoeff", "PolyStageM", "PolyTranslate", "PolyUniform", "PolyWeight", "QuantitativeCover", "RearrBall", "RearrBasic", "RearrClassical", "RearrDecay", "RearrDecayRatio", "RearrDsq", "RearrExp", "RearrIntegral", "RearrIteration", "RearrLoss", "RearrPolynomial", "RearrScale", "RearrStage", "RearrStageCoeff", "RearrStageM", "RearrUniform", "RearrVolume", "RearrWeights", "RearrX", "SmoothConvolution", "SmoothCubes", "SmoothEmpirical", "SmoothFrame", "SmoothLattice", "SmoothMain", "SmoothSeries", "SmoothUniform", "SmoothWeight", "SmoothX", "Statement", "StrongLp", "Translate", "UniformLimit", "WeakBall", "WeakExtension", "WeakLimit", "WeakRearr"]
+moreLeanArgs = ["--tstack=131072", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]

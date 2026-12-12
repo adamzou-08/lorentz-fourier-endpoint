@@ -1,0 +1,290 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=24mm,top=23mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\DeclareMathSizes{10}{10}{7}{7}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\small RESEARCH DRAFT \qquad / \qquad FOURIER EXTENSION \hfil 12 DECEMBER 2026}\vskip4pt\hrule height .55pt}}
+\def\@oddfoot{\vbox{\hrule height .25pt\vskip5pt\hbox to\textwidth{\small AI-GENERATED DRAFT \hfil INDEPENDENT REVIEW PENDING \hfil \thepage}}}
+\makeatother
+\newcommand{\parthead}[1]{\par\addvspace{10pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{1pt}\nobreak}
+\begin{document}
+\linespread{1.065}\selectfont
+{\large\bfseries Fourier extension at the dimensional endpoint in Lorentz spaces\par}
+{\itshape Youran Zou, project lead. ChatGPT and Codex generated most of the argument, text and Lean code. The main theorem has been checked in Lean. Peer review and priority checks are pending.\par}
+\vspace{3pt}
+\hrule height .25pt
+\parthead{1. Statement and scope}
+
+
+For a probability measure \(\sigma\) on \(\mathbb R^d\), write \(e(u)=\exp(2\pi i u)\) and \(E_\sigma g(x)=\int e(x\cdot\xi)g(\xi)\,d\sigma(\xi)\). We consider the existence part of \L{}aba [1, Question 3.5] at the smallest possible exponent, singled out by Ryou [2, p. 2]. \L{}aba and Wang [3, Theorem 2] treat the open range in all dimensions. Chen and Seeger [4, Theorem A] attain the Lebesgue endpoint for \(\alpha=d/m\) with integers \(m\ge2\). Here the support can be chosen freely in the ambient space.
+
+\textbf{Theorem.} Fix \(d\ge1\), \(0<\alpha<d\) and \(p=2d/\alpha\). There exists a compactly supported probability \(\mu\) whose support \(F\) has Hausdorff and upper box dimension \(\alpha\), such that the same measure satisfies
+\[
+ \|E_\mu g\|_{L^{p,s}(\mathbb R^d)}\le C_s\|g\|_{L^2(\mu)}
+ \quad(0<s\le\infty). \tag{1}
+\]
+Constants can depend on \(s,d,\alpha\). In particular this includes \(s=1\) and the ordinary \(L^p\) endpoint \(s=p\). Here \(s\) is a secondary integrability index. There is no lowering of the power \(p\).
+
+More precisely, use either \(W_k=\exp(\sqrt{k})\) or \(W_k=1+k\) for integers \(k\ge0\). In the first case (1) holds as written. In the second it holds for \(s>2/3\), including \(s=1\). In both cases, for integers \(j\ge1\), \(J=j+1\), the construction gives
+\[
+ \begin{aligned}
+ N(F,2^{-j})&\lesssim 2^{\alpha j} W_{dj}^2 J^8,\\
+ \mu(B(\xi,2^{-j}))&\lesssim 2^{-\alpha j}W_{dj}^{-2},\\
+ |\widehat\mu(x)|&\lesssim 2^{-\alpha j/2}W_{dj}^{-1}J^{-3}
+                  \quad(2^j\le|x|<2^{j+1}).
+ \end{aligned} \tag{2}
+\]
+Here \(N\) counts the least number of closed Euclidean balls and \(\widehat\mu(x)=E_\mu 1(-x)\). Thus both choices yield Salem sets. The polynomial choice gives the covering overhead \(J^{10}\). No sharpness in that overhead is claimed. Neither construction requires two-sided regularity, and neither confines the support to a curve.
+
+
+\parthead{2. A norm for the sampling and smoothing steps}
+
+
+Set \(r=2p\). For \(t>0\) and a function on a finite cube \(Q\) with ordinary Lebesgue measure define
+\[
+ D_t(f)^2=\inf_{f=a+b}\left(t^{-1}\|a\|_2^2+t^{-2/r}\|b\|_r^2\right),\qquad
+ \|f\|_{X(Q)}^2=\sum_{k\ge0} W_k^2 2^{2k/p}D_{2^k}(f)^2 .
+ \tag{3}
+\]
+All norms inside the infimum are on \(Q\). Zero extension into a larger cube leaves (3) unchanged, by restriction of trial decompositions. Each \(D_t\) is a quotient norm by the triangle inequality for the two-component Euclidean sum and Hölder on the finite cube. Their weighted square sum is a norm equivalent on \(Q\) to \(L^2(Q)\). Indeed \(D_1\) bounds \(L^2\) up to a cube-dependent constant, and taking \(a=f\) gives the reverse estimate with a cube-independent constant because \(2/p<1\). In particular these spaces are separable. Both weights are nondecreasing and satisfy \(W_{k+l}/W_k\le C_\eta 2^{\eta l}\) for every \(\eta>0\).
+
+We need four properties with uniform constants. First, whenever \(|f|^2\le\sum_i |f_i|^2\) for a finite list, we have
+\[
+ \|f\|_{X(Q)}^2\le\sum_i\|f_i\|_{X(Q)}^2. \tag{4}
+\]
+Indeed split each \(f_i=a_i+b_i\), set \(A=(\sum|a_i|^2)^{1/2}\), \(B=(\sum|b_i|^2)^{1/2}\), and split \(f\) in proportions \(A:B\), assigning zero where both vanish. The two parts are bounded by \(A,B\). Use \(\|A\|_2^2=\sum_i\|a_i\|_2^2\) and \(\|B\|_r^2\le\sum_i\|b_i\|_r^2\) by Minkowski. Take infima first for each \(t\), then sum. The coefficient one in (4) is essential.
+
+Second, with \(X=X(Q)\),
+\[
+ \|f+g\|_X^2+\|f-g\|_X^2\le 2\|f\|_X^2+2(r-1)\|g\|_X^2. \tag{5}
+\]
+For \(L^r\) differentiate \(\|u+sv\|_r^2\) twice in the real variable \(s\). Away from a zero of the norm, the term from the second derivative of the outer power \(2/r\) is nonpositive. The remaining term is at most
+\[2(r-1)\|u+sv\|_r^{2-r}\int|u+sv|^{r-2}|v|^2\le 2(r-1)\|v\|_r^2.\]
+Differentiation on bounded \(s\)-intervals is justified by Hölder, and a zero of the norm gives a quadratic function of \(s\). Integrating gives (5) for \(L^r\), while \(L^2\) has the parallelogram identity. Use sums and differences of near-minimizing decompositions of \(f,g\) at each \(t\), and then sum (3).
+
+Third, if \(V=|Q|\ge1\), \(|v|\le1\) and \(m=\lfloor\log_2 V\rfloor\), then
+\[
+ \|v\|_{X(Q)}\le H(V):=C_{p,W} V^{1/p}W_m. \tag{6}
+\]
+In (3) take the better of \(D_t^2\le V/t\) and \(D_t^2\le(V/t)^{2/r}\). Sum the latter for \(k\le m\) and the former for \(k>m\) using the weight ratio bound. Both sums are geometric up to a fixed factor since \(2/r<2/p<1\).
+
+Fourth, with \(f^*\) the decreasing rearrangement of the zero extension and \(f^{**}(t)=t^{-1}\int_0^t f^*(u)\,du\), Hölder on sets of measure \(t\) gives \(f^{**}(t)\le\sqrt2 D_t(f)\). Consequently
+\[
+ \sum_{k\ge0}\big(W_k 2^{k/p} f^*(2^k)\big)^2\le 2\|f\|_{X(Q)}^2.
+ \tag{7}
+\]
+The Lorentz quasi-norm is \(\|t^{1/p}f^*(t)\|_{L^s(dt/t)}\), with a supremum when \(s=\infty\). On \(t<1\) bound it by \(C_{p,s}\|f\|_\infty\). On \(t\ge1\) split into dyadic intervals and apply (7). For \(s<2\), Hölder requires \(\sum_k W_k^{-2s/(2-s)}<\infty\). For \(s\ge2\) use the inclusion of sequence spaces. Thus for precisely the ranges asserted as sufficient above,
+\[
+ \|f\|_{L^{p,s}}\le C_{p,s,W}(\|f\|_{X(Q)}+\|f\|_\infty). \tag{8}
+\]
+
+
+\parthead{3. Finite approximation and random sampling}
+
+
+For \(Q_R=[-R/2,R/2]^d\) write \(K(\sigma,R)=\|E_\sigma:L^2(\sigma)\to X(Q_R)\|\), and \(U(\sigma)=\sup_{R>0} K(\sigma,R)^2\). Translating the cube just modulates the input, so the same norm applies to every translate. For an empirical probability \(\rho\) of \(n\) independent samples from a compactly supported probability \(\sigma\), we claim that for fixed \(R\ge1,\ 0<\epsilon\le1\), with probability at least \(3/4\),
+\[
+ K(\rho,R)^2\le (1+\epsilon) K(\sigma,R)^2+
+ C_p H(R^d)^2\epsilon^{-3}\log^2(en)/n . \tag{9}
+\]
+
+For any \(M\) unit-ball vectors \(v_i\) in \(X=X(Q_R)\), the set \(Z=\{(\ell(v_i))_i:\ell\in B_{X^*}\}\) has an external \(\ell^\infty\) net at radius \(0<u\le1\) with at most
+\[
+ \exp(C_p u^{-2}\log(eM)) \tag{10}
+\]
+centers. Here and below dual functionals are complex linear. We adapt the greedy argument of [5]. For each \(g\) fix a functional \(J_g\) of norm \(\|g\|_X\) taking \(g\) to \(\|g\|_X^2\), by Hahn--Banach. Then \(\|g-h\|_X^2\ge\|g\|_X^2-2\operatorname{Re}J_g(h)\). For a fixed test \(\ell\), the function \(P(g)=\|g\|_X^2/2-\operatorname{Re}\ell(g)\) is bounded below by \(-1/2\). By (5),
+\[
+ P(g+h)\le P(g)+\operatorname{Re}(J_g-\ell)(h)+(r-1)\|h\|_X^2 .
+\]
+Start at zero. If any evaluation error exceeds \(u\), take \(h=c_p u v\), choosing \(v\) among \(\pm v_i,\pm i v_i\) so that the real slope is at most \(-u/\sqrt2\). Each step decreases \(P\) by at least \(c'_p u^2\) for small fixed \(c_p>0\). Pad completed paths by zero steps. There are at most \((4M+1)^{\lceil C_p u^{-2}\rceil}\) histories, whose final \((J_g(v_i))_i\) prove (10).
+
+On \(Q_R\) set \(v_\xi(x)=e(x\cdot\xi)/H(R^d)\). These vectors lie in the unit ball by (6). For a probability \(\omega\) set \(M_\omega(\ell)=\int|\ell(v_\xi)|^2\,d\omega(\xi)\). Scalar \(L^2\) duality and Hahn--Banach give
+\[
+ \sup_{\ell\in B_{X^*}} M_\omega(\ell)=K(\omega,R)^2/H(R^d)^2. \tag{11}
+\]
+The vector \(v_\xi\) depends continuously on \(\xi\). A countable weak-star dense subset of the dual ball suffices for the simultaneous inequalities by separability and dominated convergence.
+
+First consider any fixed list of \(2n\) vectors \(v_i\) of norm at most one, in \(n\) pairs. Independently in each pair choose one index by a fair coin. Let \(I\) denote the selected indices and \(M_I,M_0\) the means of \(|\ell(v_i)|^2\) on the selected and full lists, respectively. We claim that for \(0<\eta\le1\), with failure probability at most \(1/16\), uniformly in \(\ell\),
+\[
+ M_I\le(1+\eta)M_0+C_p\eta^{-3}\log^2(en)/n. \tag{12}
+\]
+For a fixed set \(H\) of indices and \(0<\tau\le1/8\), the count \(|I\cap H|\) is a sum of independent, possibly constant, Bernoulli variables with mean \(|H|/2\). Thus
+\[
+ \Pr\{|I\cap H|>(1+\tau)|H|/2+b\}\le e^{-\tau b/2}\quad (b\ge0). \tag{13}
+\]
+Indeed its exponential moment at \(a=\log(1+\tau)\) is at most \(\exp((e^a-1)|H|/2)\). Apply Markov and use \((1+\tau)a\ge\tau\), \(a\ge\tau/2\).
+
+Use levels \(u_j=(1+\tau)^j/\sqrt n<1\), \(j\ge0\), and weights \(w_j=u_{j+1}^2-u_j^2\), defining the successor even for the last retained index. For \(z\in Z\), write \(H_z(u)=\{i:|z_i|>u\}\). At level \(j\), a center \(z'\) from (10) within \(\tau u_j\) of \(z\) gives
+\[
+ H_z(u_j)\subset H_{z'}((1-\tau)u_j)\subset H_z((1-2\tau)u_j).
+\]
+Take
+\[
+ b_j=A_p\tau^{-3}u_j^{-2}\log(en).
+\]
+By (10) and (13), the failure probability over all centers at any one level is at most \(\exp(-c_p A_p\tau^{-2}\log(en))\) for sufficiently large \(A_p\), since \(u_j<1\). There are at most \(C\tau^{-1}\log(en)\) levels. Increasing \(A_p\) gives total failure probability below \(1/16\). On the resulting event for every \(z\) and \(j\),
+\[
+ |I\cap H_z(u_j)|\le (1+\tau)|H_z((1-2\tau)u_j)|/2+b_j .
+\]
+For \(0\le a\le1\), telescoping gives
+\[
+ a^2\le n^{-1}+\sum_j w_j 1_{\{a>u_j\}},\qquad
+ \sum_j w_j 1_{\{a>(1-2\tau)u_j\}}\le
+ \left(\frac{1+\tau}{1-2\tau}\right)^2 a^2.
+\]
+The second bound follows from the successor of the last counted level. Both inequalities hold for an empty list of levels. Since \(w_j u_j^{-2}=(1+\tau)^2-1\le3\tau\), we have
+\[
+ \sum_j w_j b_j\le C_p\tau^{-3}\log^2(en).
+\]
+Consequently \(M_I\) is bounded above by
+\[
+ (1+\tau)\left(\frac{1+\tau}{1-2\tau}\right)^2 M_0
+ +C_p\tau^{-3}\log^2(en)/n .
+\]
+Taking \(\tau=c\eta\) for a sufficiently small absolute \(c>0\) proves (12).
+
+Now let \(S=M_\rho(\ell)\), \(Y=M_{\rho'}(\ell)\) for an independent second sample of the same size, and \(m=M_\sigma(\ell)\). Swapping each corresponding pair independently by a fair coin leaves the law invariant. Applying (12) to the pooled list conditionally and then averaging gives, with failure probability at most \(1/16\), simultaneously for all \(\ell\),
+\[
+ (1-\eta)S\le (1+\eta)Y+2C_p\eta^{-3}\log^2(en)/n .
+\]
+For fixed \(\ell\), \(Y\) has mean \(m\) and variance at most \(m/n\), since the summands are in \([0,1]\). Chebyshev gives \(Y\le(1+\eta)m+1/(\eta n)\) with probability at least \(3/4\). Indeed \(\eta m+1/(\eta n)\ge2\sqrt{m/n}\). With \(\eta=\epsilon/8\) we have \((1+\eta)^2/(1-\eta)\le1+\epsilon\). Hence both estimates at a test imply
+\[
+ S\le(1+\epsilon)m+C'_p\epsilon^{-3}\log^2(en)/n .
+\]
+If this last estimate fails for the first sample, take the first witness in the countable list above. Conditional on the first sample that witness still has probability at least \(3/4\) of satisfying the estimate for \(Y\). Therefore the probability of any violation is at most \((4/3)/16<1/4\). Taking suprema and applying (11) proves (9). \(\square\)
+
+
+\parthead{4. Smoothing with a summable norm loss}
+
+
+Take a real smooth \(\psi\) supported in the closed ball of radius \(1/4\) about zero with \(\int\psi^2=1\), put \(\phi=\psi^2\) and \(\phi_h(\xi)=h^{-d}\phi(\xi/h)\). Identify \(\phi_h\) with its probability measure. Let \(\Psi(y)=\int\psi(z)e(y\cdot z)\,dz\).
+
+\textbf{Smoothing estimate.} For every compactly supported probability \(\rho\), \(L\ge16\), \(h>0\) and \(A>0\),
+\[
+ U(\rho*\phi_h)\le(1+C_{A,p,d,\psi}L^{-A}) K(\rho,L/h)^2 . \tag{14}
+\]
+
+\textit{Proof.} Put \(\sigma=\rho*\phi_h\). For \(g\in L^2(\sigma)\) expand in the centered unit cube \([-1/2,1/2]^d\), for \(\rho\)-almost every \(\xi\),
+\[
+ g(\xi+hz)\psi(z)=\sum_{k\in\mathbb Z^d} c_k(\xi)e(-k\cdot z).
+\]
+The expansion is in \(L^2(dz)\). By Parseval and Fubini,
+\[
+ \sum_k\|c_k\|_{L^2(\rho)}^2=\|g\|_{L^2(\sigma)}^2,\qquad
+ \sum_k|\Psi(y-k)|^2=1\quad(y\in\mathbb R^d). \tag{15}
+\]
+The second identity applies Parseval to the modulated \(\psi\). Consequently
+\[
+ E_\sigma g(x)=\sum_k \Psi(hx-k) E_\rho c_k(x).
+\]
+Indeed integrate the expansion against \(\psi(z)e(hx\cdot z)\), then against \(e(x\cdot\xi)d\rho(\xi)\). For each \(x\) the resulting series is absolutely integrable in \(\xi\) by Cauchy--Schwarz and (15).
+
+Use \(|y|_\infty=\max_i|y_i|\), and let
+\[
+ w_L(y)=\min\{1,(\sqrt L/|y|_\infty)^b\},
+\]
+with value \(1\) at zero. Choose \(b>0\) sufficiently large depending on \(A,p,d\). Uniformly in \(y\),
+\[
+ \sum_k|\Psi(y-k)|^2/w_L(y-k)\le1+C_{A,b}L^{-A}. \tag{16}
+\]
+In fact the excess above one is bounded by the sum over \(|y-k|_\infty>\sqrt L\) of \(C_m(1+|y-k|_\infty)^{-2m+b}\), by rapid decay. The number of lattice points in the translated ball of radius \(u\ge1\) is \(O_d(u^d)\), so dyadic summation proves (16) for \(2m>b+d+2A\).
+
+For any finite partial sum of the extension series, weighted Cauchy--Schwarz gives the bound below with both sums truncated, using the full upper bound in (16). For the full series it gives
+\[
+ |E_\sigma g(x)|^2\le(1+C_{A,b}L^{-A})
+       \sum_k w_L(hx-k)|E_\rho c_k(x)|^2 . \tag{17}
+\]
+For each fixed \(k\), tile physical space by cubes of side \(L/h\) with centers \((k+Lm)/h\), \(m\in\mathbb Z^d\), ignoring null boundaries. The central cube has weight at most one. On each other cube we have \(|hx-k|_\infty\ge L|m|_\infty/2\), hence \(w_L(hx-k)\le(2/\sqrt L)^b |m|_\infty^{-b}\). Choose \(b>d,\ b/2\ge A\). On any finite output cube \(Q_S\), apply (4) to the partial-sum version of (17), splitting each summand further by its disjoint tiles. For each \(k\) only finitely many tiles meet \(Q_S\). Monotonicity, zero extension and modulation bound the contribution for this \(k\) by
+\[
+ (1+C_{b,d} L^{-b/2}) K(\rho,L/h)^2\|c_k\|_{L^2(\rho)}^2
+\]
+before the common factor from (17). The constant one comes from the central tile. Sum over \(k\) and use (15). The tails of the extension series are uniformly bounded by the square root of the corresponding tail of \(\sum_k\|c_k\|_2^2\), by (15) and the probability normalization. The series thus converges in \(X(Q_S)\) for every finite \(S\). Taking the supremum over \(S\) proves (14). \(\square\)
+
+
+\parthead{5. The construction}
+
+
+Let \(\delta=1/(\alpha+3)\), and for \(j\ge1\) use \(J=j+1\) and
+\[
+ h_j=2^{-j},\quad L_j=16+J^\delta,\quad R_j=L_j/h_j,\quad
+ \epsilon_j=J^{-1-\delta},\quad
+ n_j=\lceil 2^{\alpha j}W_{dj}^2 J^8\rceil .
+\]
+Start with \(\mu_0=\phi\,dx\), which has \(U(\mu_0)<\infty\) by Plancherel, the bounded density and the global upper bound by \(L^2\) following (3). Given \(\mu_{j-1}\), sample \(n_j\) points independently from it, let \(\rho_j\) be their empirical probability and put \(\mu_j=\rho_j*\phi_{h_j}\). All sample points can be taken in the preceding support. All measures are then supported in \([-1,1]^d\) by summing radii.
+
+Require (9) with these parameters and also
+\[
+ \sup_{|x|\le h_j^{-2}}|\widehat{\rho_j}(x)-\widehat{\mu_{j-1}}(x)|
+ \le C a_j,\qquad a_j=2^{-\alpha j/2} W_{dj}^{-1}J^{-3}. \tag{18}
+\]
+The difference in (18) has Lipschitz constant at most \(4\pi\sqrt d\). A net of mesh \(a_j/(8\pi\sqrt d)\) has log cardinality \(O_{d,\alpha}(J)\). At any fixed net point Hoeffding on the two components bounds the failure probability at threshold \(a_j/2\) by \(4\exp(-c n_j a_j^2)\). Since \(n_j a_j^2\ge J^2\), the union bound gives (18) with probability at least \(3/4\) for large \(j\). Increase \(C\) to cover the finitely many earlier steps trivially. At each stage both requirements have a common realization. Fix one and continue.
+
+For \(m_j=\lfloor\log_2(R_j^d)\rfloor=dj+O_d(\log J)\), both weights satisfy \(W_{m_j}\lesssim W_{dj}\). For the exponential weight this uses \(\sqrt{m_j}-\sqrt{dj}=O_d(\log J/\sqrt j)\). Also \(\log(e n_j)\lesssim J\). Take \(A=2/\delta\) in (14) and use (9) and (6). Writing \(U_j=U(\mu_j)\), we obtain
+\[
+ \begin{aligned}
+ U_j&\le (1+C J^{-2})
+ \left[(1+\epsilon_j)U_{j-1}
+      + C H(R_j^d)^2\epsilon_j^{-3}\log^2(e n_j)/n_j\right]\\
+ &\le (1+C'J^{-1-\delta})U_{j-1}
+       +C' J^{\alpha\delta+3+3\delta+2-8}
+ = (1+C'J^{-1-\delta})U_{j-1}+C'J^{-2}.
+ \end{aligned} \tag{19}
+\]
+The product of the multiplicative factors and the sum of the additive terms are finite. Hence \(\sup_j U_j<\infty\).
+
+
+\parthead{6. Limit and geometry}
+
+
+Pass to any weakly convergent subsequence with probability limit \(\mu\). For continuous \(g\) on the fixed compact cube, the extensions converge pointwise and are uniformly bounded. On every \(Q_S\) dominated convergence gives convergence in \(L^2\) and hence in \(X(Q_S)\). The input norms converge as well. Continuous approximation in \(L^2(\mu)\) gives uniform convergence of extensions by the probability bound, proving \(U(\mu)<\infty\). Applying (8) and \(\|E_\mu g\|_\infty\le\|g\|_2\) on expanding cubes gives (1). Indeed distribution functions increase to the global distribution function, so rearrangements increase to the full rearrangement at its continuity points. This argument does not need the triangle inequality for Lorentz spaces with \(s<1\).
+
+For fixed \(j\), all later measures lie within distance \(h_j\) in maximum norm of the \(n_j\) sample points at stage \(j\), since \(\frac12\sum_{i\ge j} h_i=h_j\). This finite union of closed cubes supports the limit. Cover each cube by \(O_d(1)\) Euclidean balls of radius \(h_j\). This gives the covering bound in (2).
+
+For a ball \(B\) of radius \(2^{-j}\), demodulation at its center gives \(|E_\mu 1_B|\ge\mu(B)/2\) on a ball of radius \(2^j/6\). Test (7) for \(E_\mu 1_B\) in a sufficiently large cube at \(k=dj-O_d(1)\) with \(2^k\) strictly less than that volume, for all large \(j\). Since \(W_k\asymp W_{dj}\), this gives \(2^{\alpha j}W_{dj}^2\mu(B)^2\lesssim\mu(B)\), proving (2) after adjusting finitely many scales. The ball estimate yields Hausdorff dimension at least \(\alpha\), and the covering estimate yields upper box dimension at most \(\alpha\). Testing any \(L^2\)-to-\(L^u\) bound on such balls would require dimension at least \(2d/u\) by the same argument without weights. Hence no \(u<p\) works.
+
+For Fourier decay put \(\Delta_j=\widehat{\rho_j}-\widehat{\mu_{j-1}}\). For any \(N>\alpha/2\) we have
+\[
+ |\Delta_j(x)\widehat\phi(h_j x)|\le C_N a_j(1+h_j|x|)^{-N}.
+\]
+Inside the range in (18) use rapid decay. Outside it use \(|\Delta_j|\le2\) and sufficiently many extra powers of decay, since \(h_j|x|>h_j^{-1}\) and \(2^{-mj}\lesssim a_j\) for \(m>\alpha/2\). Iterate \(\widehat\mu_j=(\widehat\mu_{j-1}+\Delta_j)\widehat\phi(h_j\,\cdot)\) and use \(|\widehat\phi|\le1\). At \(|x|\asymp2^i\) the tail \(j\ge i\) sums to \(O(a_i)\). For \(j<i\), the ratio to \(a_i\) is at most \(C 2^{-(i-j)(N-\alpha/2)}(1+i-j)^3 W_{di}/W_{dj}\), a summable bound by the weight ratio property with sufficiently small exponent. The initial transform is rapidly decreasing. Taking the subsequential limit completes (2).
+
+
+\newpage\parthead{7. A necessary covering cost for the auxiliary bound}
+
+
+For any compactly supported probability \(\nu\) with \(U(\nu)<\infty\), its support \(S\) must satisfy
+\[
+ \sum_{j\ge1} \frac{2^{\alpha j}W_{dj}^2}{N(S,2^{-j})}<\infty . \tag{20}
+\]
+Indeed let \(R=2^j,\ t=R^d,\ G=E_\nu 1\). On any finite cube \(Q\), Hölder for the two terms in a decomposition gives
+\[
+ t^{-1}\int_Q e^{-\pi|x|^2/R^2}|G(x)|^2\,dx
+ \le C_{d,r}D_t(G|_Q)^2 .
+\]
+The \(L^{r/(r-2)}\) norm of the Gaussian is \(O(t^{1-2/r})\). Multiply by \(2^{\alpha j}W_{dj}^2\) and sum using (3) with \(k=dj\). The bound is uniform in \(Q\), so let \(Q\) increase to all space. By the Fourier transform of the Gaussian the normalized integral equals
+\(\iint e^{-\pi R^2|\xi-\zeta|^2}\,d\nu(\xi)d\nu(\zeta)\).
+Partition \(S\) into disjoint cells subordinate to a minimal ball cover at scale \(1/R\). Pairs in a common cell contribute at least \(e^{-4\pi}\) times the sum of squared cell masses, which is at least \(e^{-4\pi}/N(S,1/R)\). This proves (20).
+
+Thus for the stronger norm used in the construction, replacing \(J^8\) in the covering bound by \(J^\beta\) requires \(\beta>1\). The interval \(1<\beta<8\) is not settled by this comparison. Formula (20) uses the auxiliary bound \(U(\nu)<\infty\), not just an unweighted restriction estimate.
+
+
+\parthead{References and review priorities}\raggedright
+
+
+\par\hangindent=1.6em\hangafter=1\noindent 1.\enspace I. \L{}aba, Harmonic analysis and the geometry of fractals, ICM 2014, Question 3.5.
+\par\hangindent=1.6em\hangafter=1\noindent 2.\enspace D. Ryou, Near-optimal restriction estimates for Cantor sets on the parabola, arXiv:2301.08651, p. 2.
+\par\hangindent=1.6em\hangafter=1\noindent 3.\enspace I. \L{}aba and H. Wang, Decoupling and near-optimal restriction estimates for Cantor sets, arXiv:1607.08302, Theorem 2.
+\par\hangindent=1.6em\hangafter=1\noindent 4.\enspace X. Chen and A. Seeger, Convolution powers of Salem measures with applications, arXiv:1509.00460, Theorem A.
+\par\hangindent=1.6em\hangafter=1\noindent 5.\enspace W. Burstein, A. Iosevich and B. Krause, Bourgain's Lambda(p) selection theorem: a greedy proof with polynomial failure bounds, arXiv:2609.12566.
+
+\parthead{Scope of formal verification} The statement in \textit{Lean/Statement.lean} uses Mathlib definitions for the extension integral, support, dimension and ordinary \(L^p\) estimate. It spells out the Lorentz estimate through the decreasing rearrangement. The main proof uses (14) for finite input measures. The separately checked \textit{GeneralSmoothing.lean} treats arbitrary probability inputs for the bump specified in Section 4. The repository maps the displayed equations to the code.\par\medskip This note addresses existence with freely chosen compact support. A characterization of all admissible measures remains outside its scope. The points most in need of independent checking are the simultaneous sampling estimate (9), the loss in (14), and the passage to the weak limit in Section 6.
+\end{document}
